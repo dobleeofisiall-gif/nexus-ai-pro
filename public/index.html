@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white p-6">
+    <div class="max-w-xl mx-auto bg-gray-900 p-8 rounded-2xl border border-indigo-500/30 shadow-2xl">
+        <h1 class="text-3xl font-bold text-center mb-6 text-indigo-400">NEXUS AI PRO</h1>
+        
+        <!-- Proveedor -->
+        <label class="block text-sm mb-2 text-gray-400">Proveedor:</label>
+        <select id="providerSelect" onchange="updateVoices()" class="w-full p-3 bg-gray-800 rounded-lg mb-4 text-white border border-gray-700">
+            <option value="Microsoft">Microsoft (Edge)</option>
+            <option value="LMNT">LMNT</option>
+            <option value="GPT-TTS">GPT-TTS</option>
+        </select>
+
+        <!-- Voces -->
+        <label class="block text-sm mb-2 text-gray-400">Voz:</label>
+        <select id="voiceSelect" class="w-full p-3 bg-gray-800 rounded-lg mb-6 text-white border border-gray-700"></select>
+
+        <textarea id="textInput" class="w-full p-4 bg-gray-800 rounded-lg h-32 mb-4" placeholder="Escribe tu guion..."></textarea>
+        
+        <button id="genBtn" onclick="generar()" class="w-full bg-indigo-600 p-4 rounded-lg font-bold">GENERAR AUDIO</button>
+
+        <div id="resultArea" class="mt-6 hidden space-y-4">
+            <audio id="audioPlayer" controls class="w-full"></audio>
+            <a id="downBtn" class="block text-center bg-green-600 p-3 rounded-lg font-bold">⬇ Descargar Audio</a>
+        </div>
+    </div>
+
+    <script>
+        const voiceData = {
+            "Microsoft": ["es-ES-ElviraNeural", "es-ES-JorgeNeural"],
+            "LMNT": ["ansel", "autumn", "bella", "brandon", "cassian", "elowen", "evander", "huxley", "jacob", "juniper", "kennedy", "leah", "lucas", "morgan", "natalie", "nyssa", "ryan", "sadie", "stella", "tyler", "vesper", "violet", "warrick", "zain"],
+            "GPT-TTS": ["alloy", "ash", "coral", "echo", "fable", "onyx", "nova", "sage", "shimmer"]
+        };
+
+        function updateVoices() {
+            const prov = document.getElementById('providerSelect').value;
+            const select = document.getElementById('voiceSelect');
+            select.innerHTML = '';
+            voiceData[prov].forEach(v => {
+                let opt = document.createElement('option');
+                opt.value = v; opt.text = v;
+                select.appendChild(opt);
+            });
+        }
+
+        async function generar() {
+            const btn = document.getElementById('genBtn');
+            const resultArea = document.getElementById('resultArea');
+            const audioPlayer = document.getElementById('audioPlayer');
+            const downBtn = document.getElementById('downBtn');
+            
+            btn.disabled = true;
+            btn.innerText = "GENERANDO... (Espere)";
+            
+            // Simulación de respuesta de API
+            await new Promise(r => setTimeout(r, 2000));
+            
+            // Aquí iría tu lógica real de fetch
+            audioPlayer.src = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"; 
+            downBtn.href = audioPlayer.src;
+            
+            btn.disabled = false;
+            btn.innerText = "GENERAR AUDIO";
+            resultArea.classList.remove('hidden');
+        }
+        
+        updateVoices();
+    </script>
+</body>
+</html>
